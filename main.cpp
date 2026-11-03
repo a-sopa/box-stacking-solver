@@ -41,8 +41,9 @@ int main() {
 
     vector<OrientedBlock> orientations;
 
+    int size = blocks.size();
 
-    for (int i = 0; i < blocks.size(); i++) {
+    for (int i = 0; i < size; i++) {
         int a = blocks[i].w;
         int b = blocks[i].l;
         int c = blocks[i].h;
