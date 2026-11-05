@@ -34,7 +34,7 @@ bool compareOrientations(const OrientedBlock& a, const OrientedBlock& b) {
 }
 
 int main() {
-    
+
     vector<Block> blocks;
 
     parseInputData(blocks);
@@ -69,14 +69,17 @@ int main() {
     int best_index = 0;
 
     for (int i = 0; i < n_orient; i++) {
+        int wi = orientations[i].w;
+        int li = orientations[i].l;
+        int hi = orientations[i].h;
         
-        dp[i] = orientations[i].h; // Inicializa com a altura do próprio bloco
+        dp[i] = hi; // Inicializa com a altura do próprio bloco
     
         for (int j = 0; j < i; j++) {
             //A base de j tem de ser estritamente maior que a de i
-            if (orientations[j].w > orientations[i].w && orientations[j].l > orientations[i].l) {
-                if (dp[j] + orientations[i].h > dp[i]) {
-                    dp[i] = dp[j] + orientations[i].h;
+            if (orientations[j].w > wi && orientations[j].l > li) {
+                if (dp[j] + hi > dp[i]) {
+                    dp[i] = dp[j] + hi;
                     parent[i] = j;
                 }
             }
