@@ -30,7 +30,14 @@ void parseInputData(vector<Block>& blocks) {
 }
 
 bool compareOrientations(const OrientedBlock& a, const OrientedBlock& b) {
-    return (a.w * a.l) > (b.w * b.l);
+    if (a.w != b.w){ //Maior largura primeiro
+        return a.w > b.w;
+    }
+    if (a.l != b.l){ //Se empatar, maior comprimento primeiro
+        return a.l > b.l;
+    }
+
+    return a.h > b.h; //Se empatar tudo, maior altura primeiro
 }
 
 int main() {
