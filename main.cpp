@@ -85,11 +85,9 @@ int main() {
     
         for (int j = 0; j < i; j++) {
             //A base de j tem de ser estritamente maior que a de i
-            if (orientations[j].w > wi && orientations[j].l > li) {
-                if (dp[j] + hi > dp[i]) {
+            if (dp[j] + hi > dp[i] && orientations[j].w > wi && orientations[j].l > li) {
                     dp[i] = dp[j] + hi;
                     parent[i] = j;
-                }
             }
         }
         // Atualiza a altura máxima da torre
