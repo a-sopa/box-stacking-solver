@@ -49,6 +49,7 @@ int main() {
     vector<OrientedBlock> orientations;
 
     int size = blocks.size();
+    orientations.reserve(size * 3);
 
     for (int i = 0; i < size; i++) {
         int a = blocks[i].w;
