@@ -48,18 +48,15 @@ int main() {
         int b = blocks[i].l;
         int c = blocks[i].h;
 
-        // As 6 orientações possíveis baseadas nas permutações das dimensões
+        // As 3 orientações possíveis baseadas nas permutações das dimensões
         //Altura é c
-        orientations.push_back({a, b, c, i});
-        orientations.push_back({b, a, c, i});
+        orientations.push_back({min(a, b), max(a, b), c, i});
 
         //Altura é b
-        orientations.push_back({a, c, b, i});
-        orientations.push_back({c, a, b, i});
+        orientations.push_back({min(a, c), max(a, c), b, i});
 
         //Altura é a
-        orientations.push_back({b, c, a, i});
-        orientations.push_back({c, b, a, i});
+        orientations.push_back({min(b, c), max(b, c), a, i});
     }
 
     sort(orientations.begin(), orientations.end(), compareOrientations);
