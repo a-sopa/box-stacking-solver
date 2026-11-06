@@ -61,10 +61,14 @@ int main() {
         orientations.push_back({min(a, b), max(a, b), c, i});
 
         //Altura é b
-        orientations.push_back({min(a, c), max(a, c), b, i});
+        if (b != c && b != a){ //Apenas se a altura de b for diferente da altura anterior
+            orientations.push_back({min(a, c), max(a, c), b, i});
+        }
 
         //Altura é a
-        orientations.push_back({min(b, c), max(b, c), a, i});
+        if (a != c && a != b){ //Só se a altura a for diferente das anteriores
+            orientations.push_back({min(b, c), max(b, c), a, i});
+        }
     }
 
     sort(orientations.begin(), orientations.end(), compareOrientations);
