@@ -41,7 +41,7 @@ bool compareOrientations(const OrientedBlock& a, const OrientedBlock& b) {
 }
 
 int main() {
-
+    
     vector<Block> blocks;
 
     parseInputData(blocks);
@@ -56,22 +56,28 @@ int main() {
         int b = blocks[i].l;
         int c = blocks[i].h;
 
-        // As 3 orientações possíveis baseadas nas permutações das dimensões
-        //Altura é c
-        orientations.push_back({min(a, b), max(a, b), c, i});
+        int d[3] = {a, b, c};
+        std::sort(d, d+3);
 
-        //Altura é b
-        if (b != c && b != a){ //Apenas se a altura de b for diferente da altura anterior
-            orientations.push_back({min(a, c), max(a, c), b, i});
+        // As orientações possíveis baseadas nas permutações das dimensões
+        // Orientação 1: a maior dimensão fica na vertical.
+        // Base = d[0] x d[1], altura = d[2]
+        orientations.push_back({d[0], d[1], d[2], i});
+
+        // Orientação 2: a dimensão do meio fica na vertical.
+        // Base = d[0] x d[2], altura = d[1]
+        if (d[1] != d[2]){ 
+            orientations.push_back({d[0], d[2], d[1], i});
         }
 
-        //Altura é a
-        if (a != c && a != b){ //Só se a altura a for diferente das anteriores
-            orientations.push_back({min(b, c), max(b, c), a, i});
+        // Orientação 3: a menor dimensão fica na vertical.
+        // Base = d[0] x d[1], altura = d[2]
+        if (d[0] != d[1]){
+            orientations.push_back({d[1], d[2], d[0], i});
         }
     }
 
-    sort(orientations.begin(), orientations.end(), compareOrientations);
+    std::sort(orientations.begin(), orientations.end(), compareOrientations);
 
     int n_orient = orientations.size();
     vector<int> dp(n_orient);
