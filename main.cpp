@@ -43,7 +43,7 @@ bool compareOrientations(const OrientedBlock& a, const OrientedBlock& b) {
 int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
-    
+
     vector<Block> blocks;
 
     parseInputData(blocks);
@@ -82,33 +82,61 @@ int main() {
     std::sort(orientations.begin(), orientations.end(), compareOrientations);
 
     int n_orient = orientations.size();
-    vector<int> dp(n_orient);
-    vector<int> parent(n_orient, -1);
-
-    int max_height = 0;
-    int best_index = 0;
-
-    for (int i = 0; i < n_orient; i++) {
-        int wi = orientations[i].w;
-        int li = orientations[i].l;
-        int hi = orientations[i].h;
-        
-        dp[i] = hi; // Inicializa com a altura do próprio bloco
     
-        for (int j = 0; j < i; j++) {
-            //A base de j tem de ser estritamente maior que a de i
-            if (orientations[j].w > wi && orientations[j].l > li) {
-                if (dp[j] + hi > dp[i]) {
-                    dp[i] = dp[j] + hi;
-                    parent[i] = j;
+    //Utilizar o l como indice da arvore de Fenwick
+
+    vector<int> list_l(n_orient); //Criar um vetor com todos os l's
+    for (int i = 0; i < n_orient; i++){
+        list_l[i] = orientations[i].l;
+    }
+    
+    std::sort(list_l.begin(), list_l.end()); //Ordenar por ordem crescente
+    list_l.erase(unique(list_l.begin(), list_l.end(), list_l.end())); //Apagar repetidos
+
+    int k = list_l.size(); //Numero de l's distintos
+
+    vector<int> pos(n_orient); //pos[i] = posição (1...k) de l da orientacao i na árvore 
+    for (int i = 0; i < n_orient; i++){
+        // lower_bound devolve o índice de l em list_l (0..K-1); K - índice dá 1..K invertido
+        pos[i] = k - (lower_bound(list_l.begin(), list_l.end(), orientations[i].l) - list_l.begin());
+    }
+
+    vector<pair<int, int>> bit(k+1, make_pair(0, -1));
+    
+    vector<int> h_max(n_orient); //h_max[i] = altura máxima de uma torre com i no topo
+    vector<int> parent(n_orient, -1); //parent[i] = orientacao imediatamente abaixo de i
+
+    int max_height = 0; //Melhor altura encontrada
+    int best_index = 0; //Indice dessa altura
+
+    int start = 0;
+    while(start < n_orient){
+        //Encontra o fim do grupo [s,e[
+        int end = start;
+        while (end < n_orient && orientations[end].w == orientations[start].w){
+            end++;
+        }
+
+        //Calcula o dp do grupo todo antes de o inserir na árvore
+        for (int i = start; i < end; i++){
+            pair<int, int> best = make_pair(0, -1); //Melhor par encontrado (começa vazio)
+
+            //Percorre de 1..pos[i]-1 da árvore
+            for (int p = pos[i] - 1; p > 0; p -= p & -p){
+                if (bit[p] > best){
+                    best = bit[p];
                 }
             }
+
+            h_max[i] = best.first + orientations[i].h; //melhor altura por baixo e atual por cima
+            parent[i] = best.second; //Quem está por baixo
+
+            if (h_max[i] > max_height){ //Atualizar a melhor torre global
+                max_height = h_max[i];
+                best_index = i;
+            }
         }
-        // Atualiza a altura máxima da torre
-        if (dp[i] > max_height) {
-            max_height = dp[i];
-            best_index = i;
-        }
+        
     }
 
     // Reconstrução do caminho a partir do topo até à base
