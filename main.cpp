@@ -91,7 +91,7 @@ int main() {
     }
     
     std::sort(list_l.begin(), list_l.end()); //Ordenar por ordem crescente
-    list_l.erase(unique(list_l.begin(), list_l.end(), list_l.end())); //Apagar repetidos
+    list_l.erase(unique(list_l.begin(), list_l.end()), list_l.end()); //Apagar repetidos
 
     int k = list_l.size(); //Numero de l's distintos
 
@@ -110,9 +110,11 @@ int main() {
     int best_index = 0; //Indice dessa altura
 
     int start = 0;
+    int end = 0;
+    //Calcula o h_max de cada grupo (altura) antes de colocar na arvore 
     while(start < n_orient){
         //Encontra o fim do grupo [s,e[
-        int end = start;
+        end = start;
         while (end < n_orient && orientations[end].w == orientations[start].w){
             end++;
         }
@@ -136,12 +138,25 @@ int main() {
                 best_index = i;
             }
         }
-        
+        //Inserir grupo no vetor h_max, para os w mais pequenos os utilizarem
+        for (int i = start; i < end; i++){
+            pair<int, int> v = make_pair(h_max[i], i); //(altura máxima desta orientacao, indice)
+
+            //Percorre todos os pedaços da árvore que contém a posição pos[i] 
+            for (int p = pos[i]; p <= k; p += p & -p){
+                if (v > bit[p]){ //Se o valor novo é melhor que o guardado, subsititui
+                    bit[p] = v;
+                }
+            }
+
+            start = end; //Passar ao grupo seguinte
+        }
     }
+    
 
     // Reconstrução do caminho a partir do topo até à base
-    vector<OrientedBlock> tower;
-    int curr = best_index;
+    vector<OrientedBlock> tower; //Topo -> base
+    int curr = best_index; //Começa na melhor torre
     while (curr != -1) {
         tower.push_back(orientations[curr]);
         curr = parent[curr];
