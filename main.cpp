@@ -119,7 +119,7 @@ int main() {
             end++;
         }
 
-        //Calcula o dp do grupo todo antes de o inserir na árvore
+        //Calcula o h_max do grupo todo antes de o inserir na árvore
         for (int i = start; i < end; i++){
             pair<int, int> best = make_pair(0, -1); //Melhor par encontrado (começa vazio)
 
@@ -148,9 +148,8 @@ int main() {
                     bit[p] = v;
                 }
             }
-
-            start = end; //Passar ao grupo seguinte
         }
+        start = end; //Passar ao grupo seguinte
     }
     
 

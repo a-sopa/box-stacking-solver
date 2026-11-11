@@ -1,3 +1,5 @@
 *.o
 
 main
+gerador
+gerador.cpp
